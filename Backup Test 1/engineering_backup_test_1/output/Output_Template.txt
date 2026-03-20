@@ -1,0 +1,36 @@
+
+SECTION 1
+First Failure Service: auth
+Root Cause Service: auth
+Failure Start Time: 08:10:03
+Cascade Services: analytics, cache, db-proxy, gateway, notification, order, payment, profile, search
+Retry Count: 51
+
+SECTION 2
+Circular Dependencies: service82 -> service85 -> service2 -> service55 -> service7 -> service82; service63 -> service86 -> service63; service36 -> service50 -> service44 -> service11 -> service10 -> service36; service20 -> service53 -> service61 -> service20
+Deployment Order: No valid topological ordering - all 100 services are transitively connected to circular dependencies. Cycles must be broken first.
+Version Conflict Services: service93, service58, service96, service97, service82, service99, service63, service10, service70, service18, service9, service54, service50, service78, service35, service86, service60, service85, service100, service32, service40, service56
+
+SECTION 3
+Failed Transactions: 91
+Duplicate Correlation IDs: T1037, T1064, T1146, T1196, T1212, T1271, T1446
+Incomplete Transactions: 313
+Most Frequent Failure Step: start
+
+SECTION 4
+Duplicate Events: 70
+Missing Offsets: 1245
+Replay Events: 94
+Partitions With Ordering Errors: 0, 1, 2, 3, 4, 5
+
+SECTION 5
+Duplicate Records: 89
+Orphan Transactions: O1001, O1007, O1030, O1034, O1037, O1058, O1065, O1072, O1081, O1084, O1085, O1089, O1100
+Invalid State Records: 48
+Orders Without Payment Confirmation: 72
+
+SECTION 6
+First Failed Stage: package
+Release Root Cause: build
+Rollback Trigger Point: healthcheck at 08:20:35
+Recovery Action: Redeploy after build fix
